@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# The API host answers form posts and beacons only. Nothing there is a page.
+Disallow: /api/
+
+Sitemap: https://meno.realtimedata.ai/sitemap.xml

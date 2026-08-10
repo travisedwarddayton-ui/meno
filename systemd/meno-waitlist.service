@@ -1,0 +1,30 @@
+[Unit]
+Description=Meno waitlist and engagement capture
+Documentation=file:/mnt/projects/dev/meno/docs/ARCHITECTURE.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deathstar
+WorkingDirectory=/mnt/projects/dev/meno
+EnvironmentFile=/home/deathstar/.config/meno/env
+ExecStart=/mnt/projects/dev/meno/.venv/bin/uvicorn service.main:app \
+  --host 127.0.0.1 --port 8146 --log-level info
+Restart=always
+RestartSec=5
+
+# Bound to loopback: only cloudflared reaches it, never the LAN.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/mnt/projects/Deathstar-Lakehouse/lance/RealtimeData
+
+# A form handler needs almost nothing. Keep it that way so a traffic spike
+# cannot crowd the 4090 workloads on this box.
+MemoryMax=512M
+CPUWeight=20
+
+[Install]
+WantedBy=multi-user.target

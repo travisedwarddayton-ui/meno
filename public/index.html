@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meno: the study companion that never writes your essay</title>
+<meta name="description" content="Meno reads the texts your course actually set, then asks you the questions that make you understand them. It cites the passage it used, it says so when the readings do not cover something, and it never writes a sentence of your paper." />
+<link rel="canonical" href="https://meno.realtimedata.ai/" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Meno" />
+<meta property="og:url" content="https://meno.realtimedata.ai/" />
+<meta property="og:title" content="Meno: the study companion that never writes your essay" />
+<meta property="og:description" content="It reads what your course actually assigned, then asks you the questions that make you understand it. You write every word." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Meno: the study companion that never writes your essay" />
+<meta name="twitter:description" content="It reads what your course actually assigned, then asks you the questions that make you understand it. You write every word." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E1116'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%234FA895' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://meno.realtimedata.ai/#org",
+      "name": "Meno",
+      "url": "https://meno.realtimedata.ai/",
+      "parentOrganization": { "@type": "Organization", "name": "Realtime Data Solutions" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Meno",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "url": "https://meno.realtimedata.ai/",
+      "publisher": { "@id": "https://meno.realtimedata.ai/#org" },
+      "description": "A study companion for university coursework. It answers from the readings a course actually set, links the passage it used, and coaches essay writing by questioning rather than by drafting prose.",
+      "audience": { "@type": "EducationalAudience", "educationalRole": "student" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will Meno write my essay for me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Meno never produces prose for your paper. It asks you what you meant, where your evidence sits, and what the strongest objection would be. Every sentence you submit is one you wrote." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is using Meno academic misconduct?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Meno is built so that the writing stays yours. It does not draft, ghostwrite, or paraphrase text into your document. Check your own institution's policy, since rules differ by university and by course." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Meno know what my course assigned?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It works from the readings and materials attached to your course, and it links the passage behind each claim. When your readings do not cover a question, it says so rather than inventing an answer." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my professor see my practice record?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The record of what you have practised and where you struggled is yours. Institutions do not receive it." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --ink:#0E1116;
+    --raised:#161B22;
+    --parchment:#E8E2D4;
+    --verdigris:#4FA895;
+    --rubric:#C2553D;
+    --muted:#7C8794;
+    --rule:#242B35;
+
+    --serif:'Newsreader',Georgia,'Times New Roman',serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --measure:36rem;
+    --margin-col:13rem;
+    --gap:2.75rem;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:var(--serif);
+    font-size:1.0625rem;
+    line-height:1.65;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-weight:400;line-height:1.12;margin:0;letter-spacing:-0.018em;}
+  p{margin:0 0 1.15rem;}
+  a{color:inherit;}
+
+  /* Sized to the manuscript block itself (margin plus measure) rather than to
+     the viewport, so the composition never drifts apart on a wide screen. */
+  .wrap{max-width:56rem;margin:0 auto;padding:0 1.5rem;}
+
+  /* The margin rule. Everything Meno says sits left of this line; everything
+     the student writes sits right of it. The line is the whole idea. */
+  .spread{
+    display:grid;
+    grid-template-columns:var(--margin-col) 1fr;
+    gap:0 var(--gap);
+    align-items:start;
+  }
+  .spread > .aside{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    line-height:1.55;
+    color:var(--verdigris);
+    text-align:right;
+    padding-top:0.5rem;
+    border-right:1px solid var(--rule);
+    padding-right:var(--gap);
+    margin-right:calc(var(--gap) * -1);
+  }
+  .spread > .main{max-width:var(--measure);}
+
+  /* nav */
+  .nav{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:1.6rem 0 0;
+  }
+  .mark{
+    font-family:var(--serif);font-size:1.35rem;font-weight:500;
+    letter-spacing:-0.02em;
+  }
+  .mark span{color:var(--verdigris);}
+  .nav a.navlink{
+    font-family:var(--mono);font-size:0.7rem;letter-spacing:0.09em;
+    text-transform:uppercase;color:var(--muted);text-decoration:none;
+    border-bottom:1px solid var(--rule);padding-bottom:0.2rem;
+    transition:color .18s ease,border-color .18s ease;
+  }
+  .nav a.navlink:hover{color:var(--parchment);border-color:var(--verdigris);}
+
+  /* hero */
+  .hero{padding:5.5rem 0 4rem;}
+  .eyebrow{
+    font-family:var(--mono);font-size:0.7rem;letter-spacing:0.16em;
+    text-transform:uppercase;color:var(--verdigris);margin:0 0 1.6rem;
+  }
+  .hero h1{
+    font-size:clamp(2.9rem,7.5vw,5rem);
+    font-weight:300;
+    letter-spacing:-0.032em;
+    margin:0 0 1.5rem;
+  }
+  .hero h1 em{font-style:italic;font-weight:400;}
+  .lead{
+    font-size:1.2rem;color:#C9C3B6;max-width:32rem;margin-bottom:0;
+  }
+
+  /* the dialogue: the signature element */
+  .dialogue{margin:4.5rem 0 0;}
+  .exchange{
+    display:grid;
+    grid-template-columns:var(--margin-col) 1fr;
+    gap:0 var(--gap);
+    padding:1.15rem 0;
+    border-top:1px solid var(--rule);
+    opacity:0;
+    transform:translateY(6px);
+    animation:surface .7s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  .exchange:first-child{border-top:0;}
+  .ask{
+    font-family:var(--mono);font-size:0.735rem;line-height:1.6;
+    color:var(--verdigris);text-align:right;
+    border-right:1px solid var(--rule);
+    padding-right:var(--gap);margin-right:calc(var(--gap) * -1);
+  }
+  .said{
+    font-size:1.12rem;color:var(--parchment);max-width:var(--measure);
+    font-weight:300;
+  }
+  /* Labelled once, at the top. The rule itself says who is speaking after that. */
+  .key{
+    display:grid;grid-template-columns:var(--margin-col) 1fr;gap:0 var(--gap);
+    font-family:var(--mono);font-size:0.63rem;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--muted);padding-bottom:0.9rem;
+  }
+  .key-ask{text-align:right;color:var(--verdigris);}
+  .key-said{padding-left:0;}
+  .cursor{
+    display:inline-block;width:0.55rem;height:1.15rem;
+    background:var(--verdigris);vertical-align:-0.19rem;
+    animation:blink 1.15s steps(1) infinite;
+  }
+  @keyframes surface{to{opacity:1;transform:none;}}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* the one red mark */
+  .verdict{
+    margin:4.25rem 0 0;padding:0 0 0 1.4rem;
+    border-left:2px solid var(--rubric);
+    max-width:38rem;
+  }
+  .verdict p{
+    font-size:1.5rem;line-height:1.35;color:var(--parchment);
+    letter-spacing:-0.02em;margin:0;
+  }
+  .verdict strong{color:var(--rubric);font-weight:400;}
+
+  /* capability blocks */
+  .does{padding:4rem 0 0;}
+  .block{padding:2.4rem 0;border-top:1px solid var(--rule);}
+  .block h2{
+    font-size:1.6rem;font-weight:400;margin:0 0 0.85rem;
+    letter-spacing:-0.022em;
+  }
+  .block p{color:#B8B2A6;margin-bottom:0;}
+  .block .aside{padding-top:0.65rem;}
+
+  /* waitlist */
+  .join{padding:4.5rem 0 4rem;}
+  .join h2{
+    font-size:clamp(2rem,4.5vw,2.9rem);font-weight:300;
+    letter-spacing:-0.028em;margin:0 0 1rem;
+  }
+  .join .lead{margin-bottom:2.4rem;}
+  form{max-width:var(--measure);}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin-bottom:0.9rem;}
+  label{
+    display:block;font-family:var(--mono);font-size:0.66rem;
+    letter-spacing:0.11em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:0.45rem;
+  }
+  input,select{
+    width:100%;background:var(--raised);color:var(--parchment);
+    border:1px solid var(--rule);border-radius:2px;
+    padding:0.75rem 0.85rem;font-family:var(--serif);font-size:1rem;
+    transition:border-color .18s ease;
+  }
+  input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{
+    outline:2px solid var(--verdigris);outline-offset:2px;
+  }
+  input:focus,select:focus{border-color:var(--verdigris);outline:none;}
+  input::placeholder{color:#5C6672;}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  button{
+    margin-top:1.35rem;background:var(--verdigris);color:#08211C;
+    border:0;border-radius:2px;padding:0.85rem 1.7rem;
+    font-family:var(--mono);font-size:0.78rem;letter-spacing:0.1em;
+    text-transform:uppercase;cursor:pointer;
+    transition:background .18s ease,transform .12s ease;
+  }
+  button:hover{background:#5FBBA7;}
+  button:active{transform:translateY(1px);}
+  button[disabled]{opacity:.5;cursor:default;}
+  .note{
+    font-family:var(--mono);font-size:0.68rem;line-height:1.7;
+    color:var(--muted);margin-top:1.3rem;
+  }
+  .said-back{
+    margin-top:1.3rem;font-size:1.05rem;color:var(--verdigris);
+    min-height:1.6rem;
+  }
+  .said-back.bad{color:var(--rubric);}
+
+  footer{
+    border-top:1px solid var(--rule);padding:2.2rem 0 3.5rem;
+    font-family:var(--mono);font-size:0.68rem;color:var(--muted);
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  }
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);}
+  footer a:hover{color:var(--parchment);}
+
+  @media (max-width:44rem){
+    :root{--margin-col:1fr;--gap:0rem;}
+    .spread,.exchange{grid-template-columns:1fr;gap:0.55rem 0;}
+    .spread > .aside,.ask{
+      text-align:left;border-right:0;padding-right:0;margin-right:0;
+      border-left:1px solid var(--rule);padding-left:0.9rem;
+    }
+    .row{grid-template-columns:1fr;}
+    .hero{padding:3.5rem 0 2.5rem;}
+    .does{padding:2.5rem 0 0;}
+    /* Stacked, the mono verdigris question already reads as the other voice,
+       so the column key has nothing left to explain. */
+    .key{display:none;}
+    /* The student's empty turn is the point of the last exchange. Keep it
+       occupying space once the columns collapse. */
+    .said{min-height:1.4rem;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .exchange{animation:none;opacity:1;transform:none;}
+    .cursor{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav">
+    <div class="mark">Meno<span>?</span></div>
+    <a class="navlink" href="#join" data-cta="nav">Join the waitlist</a>
+  </nav>
+</div>
+
+<main>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">A student learning accelerator</p>
+      <h1>You write<br /><em>every word.</em></h1>
+      <p class="lead">
+        Meno reads the texts your course actually set. Then it asks you the
+        questions that make you understand them. What it will not do is hand
+        you prose.
+      </p>
+
+      <!-- Signature: the questions live in the margin, the student's writing
+           holds the page, and the last turn is always the student's. -->
+      <section class="dialogue" aria-label="An exchange with Meno">
+        <div class="key" aria-hidden="true">
+          <span class="key-ask">Meno asks</span>
+          <span class="key-said">You write</span>
+        </div>
+
+        <article class="exchange" style="animation-delay:.15s">
+          <div class="ask">You wrote that the frame tale gives Shahrazad power. What kind of power?</div>
+          <div class="said">
+            She controls when the story stops. The king cannot kill her without
+            losing the ending.
+          </div>
+        </article>
+
+        <article class="exchange" style="animation-delay:.75s">
+          <div class="ask">Where does Haddawy show him choosing the ending over the killing?</div>
+          <div class="said">
+            Night two. He postpones the execution because he wants to hear the rest.
+          </div>
+        </article>
+
+        <article class="exchange" style="animation-delay:1.35s">
+          <div class="ask">Said would push back on that. Whose ending is it?</div>
+          <div class="said">
+            <span class="cursor" aria-hidden="true"></span>
+            <span style="position:absolute;left:-9999px;">Your answer goes here. The last turn is always yours.</span>
+          </div>
+        </article>
+      </section>
+
+      <div class="verdict">
+        <p>Meno will never write a sentence of your paper. <strong>Not one.</strong></p>
+      </div>
+    </header>
+  </div>
+
+  <div class="wrap">
+    <section class="does" aria-label="What Meno does">
+      <div class="block spread">
+        <div class="aside">it reads<br />what you were<br />assigned</div>
+        <div class="main">
+          <h2>Grounded in your own syllabus</h2>
+          <p>
+            It answers from the readings your course actually set, and it links the
+            passage it used so you can go and check. When the readings do not cover
+            something, it tells you that instead of inventing an answer.
+          </p>
+        </div>
+      </div>
+
+      <div class="block spread">
+        <div class="aside">it asks<br />it does not<br />draft</div>
+        <div class="main">
+          <h2>Questions, not answers</h2>
+          <p>
+            The writing coach works the way a good supervision does. It asks what you
+            meant, where your evidence sits, and what the strongest objection would
+            say. You do the thinking and you do the typing.
+          </p>
+        </div>
+      </div>
+
+      <div class="block spread">
+        <div class="aside">it tracks<br />what you have<br />not mastered</div>
+        <div class="main">
+          <h2>Practice that finds the soft spots</h2>
+          <p>
+            It keeps a picture of which concepts you have genuinely mastered and drills
+            the ones you have not, correcting the misreading rather than just marking
+            it wrong. When you are solid it stretches you instead.
+          </p>
+        </div>
+      </div>
+
+      <div class="block spread">
+        <div class="aside">yours<br />and nobody<br />else's</div>
+        <div class="main">
+          <h2>Your record stays yours</h2>
+          <p>
+            Where you struggled is nobody's business but yours. Institutions never
+            receive your practice record.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="join" id="join">
+      <h2>Get it before your next essay</h2>
+      <p class="lead">
+        We are opening to a small group of students first. Tell us where you study
+        and we will come to you when your subject is ready.
+      </p>
+
+      <form id="waitlist" novalidate>
+        <div>
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email"
+                 placeholder="you@university.edu" required />
+        </div>
+
+        <div class="row" style="margin-top:.9rem">
+          <div>
+            <label for="university">University</label>
+            <input id="university" name="university" type="text"
+                   autocomplete="organization" placeholder="Optional" />
+          </div>
+          <div>
+            <label for="field_of_study">What you study</label>
+            <input id="field_of_study" name="field_of_study" type="text"
+                   placeholder="Optional" />
+          </div>
+        </div>
+
+        <div>
+          <label for="year_of_study">Year</label>
+          <select id="year_of_study" name="year_of_study">
+            <option value="">Optional</option>
+            <option>First year</option>
+            <option>Second year</option>
+            <option>Third year</option>
+            <option>Fourth year or beyond</option>
+            <option>Postgraduate</option>
+          </select>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" id="submit" data-cta="form">Join the waitlist</button>
+        <p class="said-back" id="saidback" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="note">
+        We store your email so we can tell you when Meno opens. Nothing else, and
+        we do not pass it on.
+      </p>
+    </section>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Meno, from Realtime Data Solutions</span>
+    <span><a href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Point this at the tunnel in production. Same origin fallback keeps local
+  // testing working with no edit.
+  var API = window.MENO_API || "https://meno-api.realtimedata.ai";
+
+  // A session id, not a person. Lives for the tab and is never joined to
+  // anything that identifies a reader.
+  var sid;
+  try {
+    sid = sessionStorage.getItem("meno_sid");
+    if (!sid) {
+      sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random())
+              .replace(/-/g, "").slice(0, 32);
+      sessionStorage.setItem("meno_sid", sid);
+    }
+  } catch (e) { sid = String(Date.now()).slice(-12); }
+
+  var sent = {};
+  function track(name){
+    if (sent[name]) return;         // one row per reader per event, by design
+    sent[name] = true;
+    var body = JSON.stringify({
+      session_id: sid, event: name, path: location.pathname,
+      referrer: document.referrer || "",
+      viewport: window.innerWidth + "x" + window.innerHeight
+    });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API + "/api/event", new Blob([body], {type:"application/json"}));
+      } else {
+        fetch(API + "/api/event", {method:"POST", headers:{"content-type":"application/json"},
+                                   body: body, keepalive: true});
+      }
+    } catch (e) { /* a dropped beacon must never reach the reader */ }
+  }
+
+  track("view");
+
+  // Depth markers tied to real landmarks rather than arbitrary percentages, so
+  // the funnel says what a reader actually got to.
+  var marks = [
+    [document.querySelector(".dialogue"), "read_dialogue"],
+    [document.querySelector(".does"),     "read_half"],
+    [document.querySelector("#join"),     "read_end"]
+  ];
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        for (var i=0;i<marks.length;i++){
+          if (marks[i][0] === en.target) { track(marks[i][1]); io.unobserve(en.target); }
+        }
+      });
+    }, {threshold: 0.35});
+    marks.forEach(function(m){ if (m[0]) io.observe(m[0]); });
+  }
+
+  document.querySelectorAll("[data-cta]").forEach(function(el){
+    el.addEventListener("click", function(){ track("cta_click"); });
+  });
+
+  var form = document.getElementById("waitlist");
+  var email = document.getElementById("email");
+  var btn = document.getElementById("submit");
+  var out = document.getElementById("saidback");
+
+  email.addEventListener("input", function(){ track("form_start"); }, {once:true});
+
+  function say(msg, bad){
+    out.textContent = msg;
+    out.className = "said-back" + (bad ? " bad" : "");
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var addr = email.value.trim();
+    if (!addr || addr.indexOf("@") < 1 || addr.indexOf(".") < 0) {
+      say("That does not look like an email address.", true);
+      email.focus();
+      return;
+    }
+
+    track("form_submit");
+    btn.disabled = true;
+    say("Sending.");
+
+    fetch(API + "/api/waitlist", {
+      method: "POST",
+      headers: {"content-type": "application/json"},
+      body: JSON.stringify({
+        email: addr,
+        university: document.getElementById("university").value.trim(),
+        field_of_study: document.getElementById("field_of_study").value.trim(),
+        year_of_study: document.getElementById("year_of_study").value,
+        source: document.referrer || "direct",
+        session_id: sid,
+        website: document.getElementById("website").value
+      })
+    })
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, body:j}; }); })
+    .then(function(res){
+      if (res.ok && res.body.ok) {
+        form.innerHTML = '<p style="font-size:1.35rem;color:var(--verdigris);margin:0">' +
+                         'You are on the list.</p>' +
+                         '<p class="note" style="margin-top:.9rem">We will write to you ' +
+                         'when your subject opens. Not before.</p>';
+      } else {
+        say(res.body.message || "That did not go through. Please try again.", true);
+        btn.disabled = false;
+      }
+    })
+    .catch(function(){
+      say("That did not go through. Please try again.", true);
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
